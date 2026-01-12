@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ソプラノリコーダー音階ナビ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
+        body { font-family: 'Kosugi Maru', sans-serif; text-align: center; background: #f0faff; margin: 0; padding: 20px; color: #455a64; }
+        h2 { color: #0288d1; margin-bottom: 25px; }
+        .container { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        #staff-wrapper { width: 95%; max-width: 1200px; overflow-x: auto; background: #ffffff; border-radius: 30px; border: 4px solid #b3e5fc; box-shadow: 0 10px 0 #cfd8dc; }
+        #staff-container { padding: 40px 30px; width: 2300px; }
+        .note-btn { fill: #81d4fa; cursor: pointer; stroke: #0288d1; stroke-width: 1.5; transition: fill 0.2s ease; }
+        .note-btn:hover { fill: #fff3b0; }
+        .active-note { fill: #ffec3d !important; stroke: #ff9800 !important; }
+        .staff-line { stroke: #b0bec5; stroke-width: 2; }
+        .clef { fill: #b0bec5; font-size: 65px; font-family: serif; pointer-events: none; }
+        .accidental { fill: #3f51b5; font-size: 38px; font-family: serif; pointer-events: none; }
+        
+        #recorder-viz { background: #e1f5fe; padding: 40px; border-radius: 40px; display: flex; align-items: center; justify-content: center; gap: 30px; border: 4px solid #81d4fa; min-width: 650px; min-height: 550px; }
+        .recorder-head { fill: #fcf6e5; stroke: #5d4037; stroke-width: 2; }
+        .recorder-body { fill: #6d4c41; stroke: #3e2723; stroke-width: 2; } 
+        .labium { fill: #3e2723; }
+        .hole { stroke: #3e2723; stroke-width: 1.5; fill: #bdbdbd; }
+        .guide-label { font-size: 16px; font-weight: bold; fill: #5d4037; }
+        .guide-line { stroke: #8d6e63; stroke-width: 2; fill: none; }
+
+        .info-box { background: #ffffff; padding: 25px; border-radius: 20px; min-width: 350px; box-shadow: 0 4px 0 #cfd8dc; border: 3px solid #b3e5fc; }
+        .note-title { font-size: 36px; color: #0288d1; margin-bottom: 10px; }
+        .note-desc { font-size: 24px; color: #03a9f4; line-height: 1.6; font-weight: bold; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <h2>ソプラノリコーダー音階ナビ</h2>
+
+    <div class="container">
+        <div id="staff-wrapper">
+            <div id="staff-container">
+                <svg width="2250" height="180" viewBox="0 0 2250 180">
+                    <g class="staff-line">
+                        <line x1="10" y1="60" x2="2240" y2="60" /><line x1="10" y1="75" x2="2240" y2="75" /><line x1="10" y1="90" x2="2240" y2="90" /><line x1="10" y1="105" x2="2240" y2="105" /><line x1="10" y1="120" x2="2240" y2="120" />
+                    </g>
+                    <text x="15" y="115" class="clef">𝄞</text>
+                    <g id="notes-group"></g>
+                </svg>
+            </div>
+        </div>
+
+        <div id="recorder-viz">
+            <svg width="350" height="520" viewBox="-60 0 220 420">
+                <defs>
+                    <linearGradient id="halfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="50%" style="stop-color:#ff6f91;stop-opacity:1" /><stop offset="50%" style="stop-color:#bdbdbd;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <path d="M 35,20 Q 50,5 65,20 L 65,85 L 35,85 Z" class="recorder-head" />
+                <rect x="44" y="45" width="12" height="15" class="labium" />
+                <text x="50" y="15" class="guide-label" style="text-anchor: middle;">ふき口</text>
+
+                <rect x="36" y="80" width="28" height="320" class="recorder-body" />
+                <path d="M 36,400 L 64,400 L 70,425 Q 50,435 30,425 Z" class="recorder-head" />
+
+                <path d="M 85,110 L 95,110 L 95,210 L 85,210" class="guide-line" />
+                <text x="100" y="165" class="guide-label">左手</text>
+                <path d="M 85,235 L 95,235 L 95,375 L 85,375" class="guide-line" />
+                <text x="100" y="310" class="guide-label">右手</text>
+
+                <circle id="h0" class="hole" cx="20" cy="110" r="7" /> 
+                <circle id="h1" class="hole" cx="50" cy="125" r="9" />
+                <circle id="h2" class="hole" cx="50" cy="160" r="9" />
+                <circle id="h3" class="hole" cx="50" cy="195" r="9" />
+                <circle id="h4" class="hole" cx="50" cy="235" r="9" />
+                <circle id="h5" class="hole" cx="50" cy="275" r="9" />
+                <circle id="h6a" class="hole" cx="46" cy="325" r="5" /><circle id="h6b" class="hole" cx="54" cy="325" r="5" />
+                <circle id="h7a" class="hole" cx="46" cy="365" r="5" /><circle id="h7b" class="hole" cx="54" cy="365" r="5" />
+            </svg>
+            <div class="info-box">
+                <div id="display-name" class="note-title">♪♪♪</div>
+                <div id="display-desc" class="note-desc">おんぷをえらんでね</div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const fullScale = [
+        { name: "ド", y: 135, holes: [1,1,1,1,1,1,1,1], ledger: true, tip: "0・1・2・3・4・5・6・7" },
+        { name: "レ♭", y: 127.5, holes: [1,1,1,1,1,1,1,0.5], acc: "♭", tip: "0・1・2・3・4・5・6・7Ø" },
+        { name: "レ", y: 127.5, holes: [1,1,1,1,1,1,1,0], tip: "0・1・2・3・4・5・6" },
+        { name: "ミ♭", y: 120, holes: [1,1,1,1,1,1,0.5,0], acc: "♭", tip: "0・1・2・3・4・5・6Ø" },
+        { name: "ミ", y: 120, holes: [1,1,1,1,1,1,0,0], tip: "0・1・2・3・4・5" },
+        { name: "ファ", y: 112.5, holes: [1,1,1,1,1,0,1,1], tip: "0・1・2・3・4・6・7" },
+        { name: "ソ♭", y: 105, holes: [1,1,1,1,0,1,1,1], acc: "♭", tip: "0・1・2Base・3・5・6・7" },
+        { name: "ソ", y: 105, holes: [1,1,1,1,0,0,0,0], tip: "0・1・2・3" },
+        { name: "ラ♭", y: 97.5, holes: [1,1,1,0,1,1,0.5,0], acc: "♭", tip: "0・1・2・4・5・6Ø" },
+        { name: "ラ", y: 97.5, holes: [1,1,1,0,0,0,0,0], tip: "0・1・2" },
+        { name: "シ♭", y: 90, holes: [1,1,0,1,1,0,0,0], acc: "♭", tip: "0・1・3・4" },
+        { name: "シ", y: 90, holes: [1,1,0,0,0,0,0,0], tip: "0・1" },
+        { name: "ド(高)", y: 82.5, holes: [1,0,1,0,0,0,0,0], tip: "0・2" },
+        { name: "レ♭(高)", y: 75, holes: [0,1,1,0,0,0,0,0], acc: "♭", tip: "1・2" },
+        { name: "レ(高)", y: 75, holes: [0,0,1,0,0,0,0,0], tip: "2" },
+        { name: "ミ♭(高)", y: 67.5, holes: [0.5,0,1,1,1,1,1,0], acc: "♭", tip: "Ø・2・3・4・5・6" },
+        { name: "ミ(高)", y: 67.5, holes: [0.5,1,1,1,1,1,0,0], tip: "Ø・1・2・3・4・5" },
+        { name: "ファ(高)", y: 60, holes: [0.5,1,1,1,1,0,0,0], tip: "Ø・1・2・3・4" },
+        { name: "ソ♭(高)", y: 52.5, holes: [0.5,1,1,1,0,1,0,1], acc: "♭", tip: "Ø・1・2・3・5・7" },
+        { name: "ソ(高)", y: 52.5, holes: [0.5,1,1,1,0,0,0,0], tip: "Ø・1・2・3" }
+    ];
+
+    function init() {
+        const group = document.getElementById('notes-group');
+        let curX = 85;
+        fullScale.forEach((note) => {
+            const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            const isHigh = note.y <= 90;
+            const stem = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            stem.setAttribute("x1", isHigh ? curX - 9.5 : curX + 9.5);
+            stem.setAttribute("y1", note.y);
+            stem.setAttribute("x2", isHigh ? curX - 9.5 : curX + 9.5);
+            stem.setAttribute("y2", isHigh ? note.y + 35 : note.y - 35);
+            stem.setAttribute("stroke", "#b0bec5"); stem.setAttribute("stroke-width", "2");
+            g.appendChild(stem);
+            
+            if(note.ledger) {
+                const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                l.setAttribute("x1", curX-18); l.setAttribute("y1", 135); l.setAttribute("x2", curX+18); l.setAttribute("y2", 135);
+                l.setAttribute("stroke", "#b0bec5"); l.setAttribute("stroke-width", "2");
+                g.appendChild(l);
+            }
+            if(note.acc) {
+                const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                t.setAttribute("x", curX - 38); t.setAttribute("y", note.y + 12);
+                t.setAttribute("class", "accidental"); t.textContent = note.acc;
+                g.appendChild(t);
+            }
+            const noteBtn = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+            noteBtn.setAttribute("cx", curX); noteBtn.setAttribute("cy", note.y);
+            noteBtn.setAttribute("rx", 10); noteBtn.setAttribute("ry", 7.5);
+            noteBtn.setAttribute("class", "note-btn");
+            noteBtn.onclick = () => selectNote(note, noteBtn);
+            g.appendChild(noteBtn);
+            group.appendChild(g);
+            curX += 110;
+        });
+        const firstNote = document.querySelector('.note-btn');
+        if(firstNote) firstNote.click();
+    }
+
+    function selectNote(note, el) {
+        document.querySelectorAll('.note-btn').forEach(n => n.classList.remove('active-note'));
+        el.classList.add('active-note');
+        document.getElementById('display-name').innerText = note.name;
+        document.getElementById('display-desc').innerText = note.tip || "";
+        
+        note.holes.forEach((v, i) => {
+            if (i === 6 || i === 7) {
+                const a = document.getElementById('h' + i + 'a');
+                const b = document.getElementById('h' + i + 'b');
+                a.style.fill = (v === 1) ? "#ff6f91" : "#bdbdbd";
+                b.style.fill = (v === 1 || v === 0.5) ? "#ff6f91" : "#bdbdbd";
+            } else {
+                const hole = document.getElementById('h' + i);
+                if(v === 1) hole.style.fill = "#ff6f91";
+                else if(v === 0.5) hole.style.fill = "url(#halfGrad)";
+                else hole.style.fill = "#bdbdbd";
+            }
+        });
+    }
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
